@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bolivia Conecta – Agencia de Marketing Digital</title>
+  <meta name="description" content="Agencia de marketing digital en Bolivia: marketing digital, publicidad online, redes sociales, producción audiovisual y diseño web." />
+  <meta name="author" content="Bolivia Conecta" />
+  <link rel="icon" href="img/Logo.png" type="image/png" />
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Inter:wght@400&family=Poppins:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary:#0d123a;
+      --primary-strong:#1a255c;
+      --violet:#6a5ce6;
+      --magenta:#9b2fa6;
+      --yellow:#f7c94c;
+      --text-main:#0d123a;
+      --text-soft:#4b5563;
+      --bg-page:#ffffff;
+      --border:#e4e7f5;
+      --shadow:0 24px 40px rgba(13,18,58,.07);
+      --bg-overlay:rgba(13,18,58,0.55);
+    }
+
+    * {
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    body {
+      font-family:'Inter',sans-serif;
+      background:var(--bg-page);
+      color:var(--text-main);
+      line-height:1.5;
+    }
+
+    /* HEADER */
+    header {
+      background:#fff;
+      border-bottom:1px solid var(--border);
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+    .nav {
+      max-width:1200px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:1rem 1.5rem;
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:.75rem;
+    }
+    .brand img {
+      width:90px;
+      height:auto;
+      object-fit:contain;
+    }
+    .brand-text {
+      display:flex;
+      flex-direction:column;
+      line-height:1.2;
+    }
+    .brand-text .title {
+      font-family:'Montserrat',sans-serif;
+      font-size:1.4rem;
+      color:var(--primary-strong);
+      font-weight:700;
+      letter-spacing:-0.03em;
+    }
+    .brand-text .tagline {
+      font-size:.8rem;
+      color:var(--violet);
+      font-family:'Inter',sans-serif;
+    }
+
+    .menu {
+      display:flex;
+      gap:1.5rem;
+      align-items:center;
+    }
+    .menu a {
+      text-decoration:none;
+      color:var(--text-main);
+      font-weight:600;
+      font-family:'Inter',sans-serif;
+      font-size:.9rem;
+    }
+    .menu a:hover {
+      color:var(--violet);
+    }
+    .menu .cta {
+      border:2px solid var(--violet);
+      color:var(--violet);
+      padding:.55rem 1rem;
+      border-radius:8px;
+      font-family:'Poppins',sans-serif;
+      font-weight:500;
+      text-decoration:none;
+      line-height:1.2;
+      box-shadow:0 12px 24px rgba(106,92,230,.18);
+    }
+    .menu .cta:hover {
+      background:var(--violet);
+      color:#fff;
+    }
+
+    /* HERO FULLSCREEN con slider de fondo */
+    .hero {
+      position:relative;
+      min-height:80vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:#fff;
+      overflow:hidden;
+    }
+
+    /* imágenes rotando de fondo */
+    @keyframes fade {
+      0% {opacity:1;} 
+      30% {opacity:1;} 
+      33% {opacity:0;} 
+      97% {opacity:0;}
+      100% {opacity:1;}
+    }
+    .hero-slides {
+      position:absolute;
+      inset:0;
+      z-index:0;
+    }
+    .hero-slides img {
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      animation:fade 15s infinite;
+      filter:brightness(.7);
+    }
+    .hero-slides img:nth-child(1) { animation-delay:0s; }
+    .hero-slides img:nth-child(2) { animation-delay:5s; }
+    .hero-slides img:nth-child(3) { animation-delay:10s; }
+
+    /* capa oscura encima de las imágenes para contraste */
+    .hero::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background:var(--bg-overlay);
+      z-index:0;
+    }
+
+    .hero-content {
+      position:relative;
+      z-index:2;
+      max-width:1000px;
+      padding:0 1rem;
+    }
+
+    .hero-eyebrow {
+      display:inline-block;
+      font-family:'Poppins',sans-serif;
+      font-size:.8rem;
+      font-weight:500;
+      line-height:1.2;
+      color:#fff;
+      background:linear-gradient(90deg,var(--violet),var(--magenta));
+      padding:.4rem .75rem;
+      border-radius:6px;
+      box-shadow:0 16px 32px rgba(106,92,230,.4);
+      margin-bottom:1rem;
+    }
+
+    .hero h1 {
+      font-family:'Montserrat',sans-serif;
+      font-size:clamp(2rem,2.5vw,3rem);
+      font-weight:700;
+      line-height:1.2;
+      color:#fff;
+      letter-spacing:-0.03em;
+    }
+
+    .hero-highlight {
+      background:linear-gradient(90deg,var(--yellow) 0%,var(--violet) 50%,var(--magenta) 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .hero-desc {
+      margin-top:1rem;
+      font-size:1.05rem;
+      line-height:1.5;
+      color:#f0f0f0;
+      font-family:'Inter',sans-serif;
+      max-width:800px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+    /* lista rápida de servicios principales dentro del hero */
+    .hero-services {
+      margin-top:1.5rem;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:.75rem 1rem;
+      font-family:'Poppins',sans-serif;
+      font-size:.8rem;
+      font-weight:500;
+    }
+    .hero-services span {
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.4);
+      border-radius:999px;
+      color:#fff;
+      padding:.5rem .9rem;
+      line-height:1.2;
+    }
+
+    .hero-cta {
+      margin-top:2rem;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:1rem;
+    }
+
+    .btn-primary {
+      background:linear-gradient(90deg,var(--violet),var(--magenta));
+      color:#fff;
+      padding:.9rem 1.4rem;
+      border-radius:8px;
+      text-decoration:none;
+      font-family:'Poppins',sans-serif;
+      font-weight:500;
+      min-width:180px;
+      text-align:center;
+      box-shadow:0 20px 40px rgba(106,92,230,.4);
+      transition:.25s;
+      border:0;
+    }
+    .btn-primary:hover {
+      background:var(--yellow);
+      color:var(--primary);
+      box-shadow:0 20px 40px rgba(247,201,76,.4);
+    }
+
+    .btn-alt {
+      background:#fff;
+      color:var(--violet);
+      border:2px solid var(--violet);
+      padding:.9rem 1.4rem;
+      border-radius:8px;
+      text-decoration:none;
+      font-family:'Poppins',sans-serif;
+      font-weight:500;
+      min-width:180px;
+      text-align:center;
+      box-shadow:0 12px 24px rgba(255,255,255,.25);
+      transition:.25s;
+    }
+    .btn-alt:hover {
+      background:var(--yellow);
+      border-color:var(--yellow);
+      color:var(--primary);
+      box-shadow:0 20px 40px rgba(247,201,76,.4);
+    }
+
+    /* SECCIÓN SERVICIOS (resumen) */
+    .services {
+      background:#fff;
+      max-width:1200px;
+      margin:-3rem auto 4rem;
+      position:relative;
+      z-index:3;
+      border:1px solid var(--border);
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      padding:2rem 1.5rem 2.5rem;
+    }
+
+    .services-head {
+      text-align:center;
+      max-width:800px;
+      margin:0 auto 2rem;
+    }
+    .services-head h2 {
+      font-family:'Montserrat',sans-serif;
+      font-size:1.6rem;
+      font-weight:700;
+      color:var(--primary-strong);
+      letter-spacing:-0.03em;
+      margin-bottom:.75rem;
+    }
+    .services-head p {
+      font-family:'Inter',sans-serif;
+      font-size:.95rem;
+      color:var(--text-soft);
+      line-height:1.5;
+    }
+
+    .service-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:1.5rem;
+    }
+
+    .service-card {
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:1.25rem 1rem 1.5rem;
+      box-shadow:0 16px 32px rgba(13,18,58,.05);
+      transition:.25s;
+      text-align:center;
+    }
+
+    .service-card:hover {
+      transform:translateY(-4px);
+      box-shadow:0 28px 48px rgba(13,18,58,.12);
+    }
+
+    .service-icon {
+      width:48px;
+      height:48px;
+      border-radius:10px;
+      margin:0 auto .75rem;
+      background:linear-gradient(135deg,var(--yellow) 0%,var(--violet) 50%,var(--magenta) 100%);
+      color:#fff;
+      font-family:'Poppins',sans-serif;
+      font-size:.7rem;
+      font-weight:500;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 16px 32px rgba(106,92,230,.28);
+    }
+
+    .service-card h3 {
+      font-family:'Montserrat',sans-serif;
+      font-size:1rem;
+      font-weight:700;
+      color:var(--primary-strong);
+      margin-bottom:.5rem;
+    }
+
+    .service-card p {
+      font-family:'Inter',sans-serif;
+      font-size:.85rem;
+      color:var(--text-soft);
+      line-height:1.5;
+    }
+
+    /* FOOTER */
+    footer {
+      background:var(--primary);
+      color:#fff;
+      text-align:center;
+      padding:2rem 1rem;
+      font-family:'Inter',sans-serif;
+      font-size:.8rem;
+    }
+    footer .legal {
+      color:#d1d5ff;
+    }
+
+    @media(max-width:900px){
+      nav.menu{display:none;}
+      .services{margin-top:-2rem;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="nav">
+      <div class="brand">
+        <img src="img/Logo.png" alt="Bolivia Conecta Logo" />
+        <div class="brand-text">
+          <span class="title">Bolivia Conecta</span>
+          <span class="tagline">Marketing Digital & Estrategia</span>
+        </div>
+      </div>
+      <div class="menu">
+        <a href="servicios.html">Servicios</a>
+        <a href="#quienes">Quiénes Somos</a>
+        <a href="#contacto" class="cta">Contáctanos</a>
+        <a href="login.html" class="cta">Login</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO FULLSCREEN CON SLIDER Y MENSAJE DE SERVICIOS -->
+  <section class="hero">
+    <!-- fondo rotando -->
+    <div class="hero-slides">
+      <!-- usa aquí las imágenes tipo oficina, edición, social media -->
+      <img src="img/banner1.jpg" alt="Producción audiovisual y edición de contenido">
+      <img src="img/banner2.jpg" alt="Gestión profesional de redes sociales para marcas">
+      <img src="img/banner3.jpg" alt="Campañas de marketing digital y analítica de resultados">
+    </div>
+
+    <div class="hero-content">
+      
+
+      <h1>
+        Hacemos que tu marca<br>
+        <span class="hero-highlight">se vea, se escuche y venda</span>
+        en digital.
+      </h1>
+
+      <p class="hero-desc">
+        Marketing Digital · Producción Audiovisual · Gestión de Redes Sociales ·
+        Diseño Web · Campañas Pagadas · Analítica y Estrategia.
+      </p>
+
+      
+
+      <div class="hero-cta">
+        <a class="btn-primary" href="#contacto">Quiero una propuesta</a>
+        <a class="btn-alt" href="#servicios">Ver todos los servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN SERVICIOS DESTACADOS -->
+  <section id="servicios" class="services">
+    <div class="services-head">
+      <h2>Nuestros Servicios</h2>
+      <p>Soluciones pensadas para que tu marca se vea profesional, crezca y genere resultados reales en Bolivia.</p>
+    </div>
+
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-icon">ADS</div>
+        <h3>Marketing Digital / SEM</h3>
+        <p>Campañas pagadas en Meta, Google y TikTok para atraer clientes reales y medir retorno.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">SEO</div>
+        <h3>Posicionamiento SEO</h3>
+        <p>Haz que te encuentren primero: contenido optimizado y autoridad digital.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">RRSS</div>
+        <h3>Gestión de Redes Sociales</h3>
+        <p>Calendario de publicaciones, diseño gráfico, community management y reportes.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">A/V</div>
+        <h3>Producción Audiovisual</h3>
+        <p>Fotos, video corto para redes, reels publicitarios y piezas profesionales para tu marca.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">WEB</div>
+        <h3>Diseño Web & E-commerce</h3>
+        <p>Landing pages y tiendas online enfocadas en conversión, contacto y confianza.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">PLAN</div>
+        <h3>Plan de Marketing Digital</h3>
+        <p>Estrategia integral: objetivos, público, tono de marca, canales y presupuesto mensual.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>Bolivia Conecta · Marketing Digital & Estrategia</div>
+    <div class="legal">© <span id="year"></span> Todos los derechos reservados.</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
